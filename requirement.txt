@@ -1,6 +1,7 @@
 flask
+gunicorn
 opencv-python
 numpy
-tensorflow
+tensorflow-cpu
 scikit-learn
 matplotlib
