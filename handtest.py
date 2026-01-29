@@ -9,7 +9,8 @@ from tensorflow.keras.preprocessing.image import ImageDataGenerator
 #from handModel import *
 import matplotlib.pyplot as plt
 
-loaded_model=keras.models.load_model('handwriting_model.keras')
+#loaded_model=keras.models.load_model('handwriting_model.keras')
+loaded_model = None
 
 class LineSegmentor:
     def __init__(self, gray_img: np.ndarray):
@@ -219,6 +220,9 @@ def predict_handwriting(input_image_path):
 
     # Load and preprocess the image
     image = cv2.imread(input_image_path)
+    global loaded_model
+    if loaded_model is None:
+        loaded_model = keras.models.load_model('handwriting_model.keras')
 
     if image is None:
         raise ValueError(f"Could not load image at path: {input_image_path}")
